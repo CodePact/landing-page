@@ -53,9 +53,7 @@ export function SiteFooter() {
                 {col.links.map((link) => (
                   <li key={link}>
                     <a
-                      href={link}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="#servicos"
                       className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {link}

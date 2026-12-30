@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 
+import { siteDescription, siteTitle, siteUrl } from "@/lib/site";
+
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -13,9 +15,23 @@ const geistMono = Geist_Mono({
 const gtmId = "GTM-TWFPBVHD";
 
 export const metadata: Metadata = {
-  title: "CodePact — Software escalável para negócios ambiciosos",
-  description:
-    "A CodePact projeta e constrói software de alto nível: aplicações web, APIs, pipelines de dados, arquitetura em nuvem e integrações de sistemas para empresas em crescimento.",
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: "CodePact",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
   generator: "v0.app",
   icons: {
     icon: [
